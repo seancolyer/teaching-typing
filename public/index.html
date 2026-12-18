@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letters of Olympus</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Lobby -->
+  <div id="lobby" class="screen">
+    <div class="lobby-card">
+      <h1>🏛️ Letters of Olympus</h1>
+      <p class="subtitle">A typing adventure for apprentice heroes</p>
+      <div id="lobby-body"></div>
+      <p id="lobby-hint" class="hint">Use the <b>arrow keys</b> and <b>Enter</b> (or the mouse) to choose.</p>
+      <p id="lan-info" class="lan"></p>
+    </div>
+  </div>
+
+  <!-- Game -->
+  <div id="game" class="screen hidden">
+    <div id="stage">
+      <canvas id="world"></canvas>
+      <div id="quest" class="hud"></div>
+      <div id="corner">
+        <button id="help-btn" title="What should I do next?">🧭 What next? <small>(Q)</small></button>
+        <div class="hud-note">Esc: menu</div>
+      </div>
+      <div id="helper" class="hidden"></div>
+      <div id="toasts"></div>
+      <div id="invite" class="hidden"></div>
+      <div id="dialogue" class="hidden">
+        <div class="speaker"></div>
+        <div class="text"></div>
+        <div class="prompt"></div>
+        <div class="more">Press <b>Space</b> to continue</div>
+      </div>
+      <div id="encounter" class="overlay hidden">
+        <div class="enc-card">
+          <div class="enc-creature"></div>
+          <div class="enc-name"></div>
+          <div class="enc-meter"><div class="enc-fill"></div><span>Calm</span></div>
+          <div class="enc-quip"></div>
+          <div class="enc-prompt prompt"></div>
+          <div class="enc-team"></div>
+          <div class="enc-foot">Type the word to calm it · <b>Esc</b> to tiptoe away</div>
+          <div class="enc-fx"></div>
+        </div>
+      </div>
+      <div id="pickup" class="overlay hidden">
+        <div class="enc-card small">
+          <div class="enc-creature">🌾</div>
+          <div class="enc-name">You found a reed!</div>
+          <div class="enc-quip">Type the word to pick it up:</div>
+          <div class="pick-prompt prompt"></div>
+          <div class="enc-foot"><b>Esc</b> to leave it</div>
+        </div>
+      </div>
+      <div id="menu" class="overlay hidden"><div class="menu-card"></div></div>
+    </div>
+    <div id="keyboard"></div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
